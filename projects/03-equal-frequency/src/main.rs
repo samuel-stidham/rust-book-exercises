@@ -27,6 +27,7 @@
 //       building real test functions yet.
 //   Chapter 13, iterators. `.chars()` and `.values()` produce iterators. The
 //       `for` syntax is from 3.5, but what I am feeding it is not.
+
 use std::collections::HashMap;
 
 /*
@@ -152,6 +153,11 @@ fn equal_frequency(_word: &str) -> bool {
     //      and the higher frequency occurs only once.
     //   2) The lower frequency is 1, and it occurs only once.
     // Any other frequency configuration cannot be fixed by removing a single character.
+    // Both directions are checked on purpose. Rust randomizes HashMap
+    // iteration order between runs, so the loop above can put either
+    // frequency into freq1. Nothing in this code decides which. Go
+    // randomizes map iteration too, which is why the original had to be
+    // written the same way. The rule is not to depend on HashMap order.
     if (freq1 == freq2 + 1 && count1 == 1) || (freq2 == freq1 + 1 && count2 == 1) {
         return true;
     }
