@@ -3,6 +3,10 @@
 version = 4
 
 [[package]]
+name = "equal-frequency"
+version = "0.1.0"
+
+[[package]]
 name = "pace"
 version = "0.1.0"
 
