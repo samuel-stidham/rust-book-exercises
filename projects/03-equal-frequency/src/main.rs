@@ -1,3 +1,34 @@
+// Where this comes from in the book (Brown University interactive edition).
+//
+// From chapter 3:
+//   3.1 Variables and Mutability - `let mut` on both hash maps and on the
+//       four accumulators below. The repeated `let result` in main is
+//       shadowing, not mutation, which is the distinction 3.1 spends its
+//       time on.
+//   3.2 Data Types - choosing i8 for the counts, and bool as the return type.
+//   3.3 Functions - typed parameters, a declared return type, and a final
+//       expression with no `return` and no semicolon.
+//   3.5 Control Flow - `if`, `else`, and `for` over a collection.
+//
+// 3.5 also covers `loop`, breaking out of a `loop` with a value, loop labels,
+// and `while`. None of them are here. This algorithm walks a collection start
+// to finish every time. That made `for` the honest choice, and the rest would
+// have been decoration bolted on to tick a box.
+//
+// Reached past chapter 3 for:
+//   Chapter 4, ownership and borrowing. Iterating a hash map by value takes
+//       ownership of it, which is why `.values()` borrows instead. I know this
+//       works. I do not fully understand it yet. Chapter 4 is where I expect
+//       that to open up.
+//   Chapter 8.2, Strings. Walking a string by character.
+//   Chapter 8.3, Hash Maps. `HashMap`, `entry`, and `or_insert`, including the
+//       "update a value based on the old value" pattern that section teaches.
+//   Chapter 11, testing. `assert!`, used to check the scenarios without
+//       building real test functions yet.
+//   Chapter 13, iterators. `.chars()` and `.values()` produce iterators. The
+//       `for` syntax is from 3.5, but what I am feeding it is not.
+use std::collections::HashMap;
+
 /*
 Problem Statement:
 You are given a 0-indexed string word, consisting of lowercase English letters.
@@ -47,8 +78,6 @@ Constraints:
 2 <= word.length <= 100
 word consists of lowercase English letters only.
 */
-use std::collections::HashMap;
-
 fn equal_frequency(_word: &str) -> bool {
     // If the length of the string is 2 then removing
     // one character will always result in equal frequency
@@ -88,13 +117,6 @@ fn equal_frequency(_word: &str) -> bool {
     // Otherwise (like "aabb"), removing one letter creates two different frequencies.
     if freq_count.len() == 1 {
         return freq_count.contains_key(&1) || char_freq.len() == 1;
-    }
-
-    // If there are more than 2 different frequencies
-    // then it is impossible to make them equal by
-    // removing one character.
-    if freq_count.len() > 2 {
-        return false;
     }
 
     // If there are more than 2 different frequencies
@@ -146,9 +168,7 @@ fn main() {
     // my conversion from Go to idiomatic Rust, based on what's available to
     // me in chapter 3. Here I want to focus on program flow (loop and conditional)
     // In the other exercise, I didn't have a single mutable variable. I
-    // wanted to use one here. I decided I would use all loop kinds if possible.
-    // The official version will use only one kind. The other will be commented
-    // out.
+    // wanted to use one here.
 
     // Scenario 1
     let result = equal_frequency("abcc");
