@@ -102,7 +102,7 @@ Then do three things by hand:
 |----|-------|----------|--------|----------|
 | 1  | getting started | - | skipped | |
 | 2  | guessing game | - | skipped | |
-| 3  | common concepts | `pace` | in progress | |
+| 3  | common concepts | `pace` | done | 2026-08-30 |
 | 4  | ownership | | not started | |
 | 5  | structs | | not started | |
 | 6  | enums and match | | not started | |
