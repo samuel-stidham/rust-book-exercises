@@ -1,0 +1,4 @@
+# On-save diagnostics come from clippy rather than cargo check.
+# Clippy is a rustc driver, so its output is a superset of check's.
+[check]
+command = "clippy"

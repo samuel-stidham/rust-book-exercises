@@ -1,0 +1,14 @@
+[workspace]
+resolver = "3"
+members = ["projects/*", "sandbox"]
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+
+# Clippy is on from the start. It is the cheapest source of idiom feedback
+# available. Uncomment pedantic once the `all` lints stop firing.
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# pedantic = { level = "warn", priority = -1 }
